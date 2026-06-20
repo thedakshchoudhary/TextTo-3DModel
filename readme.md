@@ -1,4 +1,4 @@
-# Stable-Dreamfusion
+# Text to 3D Model 
 
 A pytorch implementation of the text-to-3D model **Dreamfusion**, powered by the [Stable Diffusion](https://github.com/CompVis/stable-diffusion) text-to-2D model.
 
@@ -13,12 +13,6 @@ https://user-images.githubusercontent.com/25863658/236712982-9f93bd32-83bf-423a-
 
 https://user-images.githubusercontent.com/25863658/232403162-51b69000-a242-4b8c-9cd9-4242b09863fa.mp4
 
-### [Update Logs](assets/update_logs.md)
-
-### Colab notebooks:
-* Instant-NGP backbone (`-O`): [![Instant-NGP Backbone](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1MXT3yfOFvO0ooKEfiUUvTKwUkrrlCHpF?usp=sharing)
-
-* Vanilla NeRF backbone (`-O2`): [![Vanilla Backbone](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1mvfxG-S_n_gZafWoattku7rLJ2kPoImL?usp=sharing)
 
 # Important Notice
 This project is a **work-in-progress**, and contains lots of differences from the paper. **The current generation quality cannot match the results from the original paper, and many prompts still fail badly!**
@@ -236,121 +230,4 @@ After the testing part in the usage, the validation set containing projection fr
 
 ```bash
 python r_precision.py --text "a snake is flying in the sky" --workspace snake_HQ --latest ep0100 --mode depth --clip clip-ViT-B-16
-```
-
-# Acknowledgement
-
-This work is based on an increasing list of amazing research works and open-source projects, thanks a lot to all the authors for sharing!
-
-* [DreamFusion: Text-to-3D using 2D Diffusion](https://dreamfusion3d.github.io/)
-    ```
-    @article{poole2022dreamfusion,
-        author = {Poole, Ben and Jain, Ajay and Barron, Jonathan T. and Mildenhall, Ben},
-        title = {DreamFusion: Text-to-3D using 2D Diffusion},
-        journal = {arXiv},
-        year = {2022},
-    }
-    ```
-
-* [Magic3D: High-Resolution Text-to-3D Content Creation](https://research.nvidia.com/labs/dir/magic3d/)
-   ```
-   @inproceedings{lin2023magic3d,
-      title={Magic3D: High-Resolution Text-to-3D Content Creation},
-      author={Lin, Chen-Hsuan and Gao, Jun and Tang, Luming and Takikawa, Towaki and Zeng, Xiaohui and Huang, Xun and Kreis, Karsten and Fidler, Sanja and Liu, Ming-Yu and Lin, Tsung-Yi},
-      booktitle={IEEE Conference on Computer Vision and Pattern Recognition ({CVPR})},
-      year={2023}
-    }
-   ```
-
-* [Zero-1-to-3: Zero-shot One Image to 3D Object](https://github.com/cvlab-columbia/zero123)
-    ```
-    @misc{liu2023zero1to3,
-        title={Zero-1-to-3: Zero-shot One Image to 3D Object},
-        author={Ruoshi Liu and Rundi Wu and Basile Van Hoorick and Pavel Tokmakov and Sergey Zakharov and Carl Vondrick},
-        year={2023},
-        eprint={2303.11328},
-        archivePrefix={arXiv},
-        primaryClass={cs.CV}
-    }
-    ```
-    
-* [Perp-Neg: Re-imagine the Negative Prompt Algorithm: Transform 2D Diffusion into 3D, alleviate Janus problem and Beyond](https://perp-neg.github.io/)
-    ```
-    @article{armandpour2023re,
-      title={Re-imagine the Negative Prompt Algorithm: Transform 2D Diffusion into 3D, alleviate Janus problem and Beyond},
-      author={Armandpour, Mohammadreza and Zheng, Huangjie and Sadeghian, Ali and Sadeghian, Amir and Zhou, Mingyuan},
-      journal={arXiv preprint arXiv:2304.04968},
-      year={2023}
-    }
-    ```
-    
-* [RealFusion: 360° Reconstruction of Any Object from a Single Image](https://github.com/lukemelas/realfusion)
-    ```
-    @inproceedings{melaskyriazi2023realfusion,
-        author = {Melas-Kyriazi, Luke and Rupprecht, Christian and Laina, Iro and Vedaldi, Andrea},
-        title = {RealFusion: 360 Reconstruction of Any Object from a Single Image},
-        booktitle={CVPR}
-        year = {2023},
-        url = {https://arxiv.org/abs/2302.10663},
-    }
-    ```
-
-* [Fantasia3D: Disentangling Geometry and Appearance for High-quality Text-to-3D Content Creation](https://fantasia3d.github.io/)
-    ```
-    @article{chen2023fantasia3d,
-        title={Fantasia3D: Disentangling Geometry and Appearance for High-quality Text-to-3D Content Creation},
-        author={Rui Chen and Yongwei Chen and Ningxin Jiao and Kui Jia},
-        journal={arXiv preprint arXiv:2303.13873},
-        year={2023}
-    }
-    ```
-
-* [Make-It-3D: High-Fidelity 3D Creation from A Single Image with Diffusion Prior](https://make-it-3d.github.io/)
-    ```
-    @article{tang2023make,
-        title={Make-It-3D: High-Fidelity 3D Creation from A Single Image with Diffusion Prior},
-        author={Tang, Junshu and Wang, Tengfei and Zhang, Bo and Zhang, Ting and Yi, Ran and Ma, Lizhuang and Chen, Dong},
-        journal={arXiv preprint arXiv:2303.14184},
-        year={2023}
-    }
-    ```
-
-* [Stable Diffusion](https://github.com/CompVis/stable-diffusion) and the [diffusers](https://github.com/huggingface/diffusers) library.
-
-    ```
-    @misc{rombach2021highresolution,
-        title={High-Resolution Image Synthesis with Latent Diffusion Models},
-        author={Robin Rombach and Andreas Blattmann and Dominik Lorenz and Patrick Esser and Björn Ommer},
-        year={2021},
-        eprint={2112.10752},
-        archivePrefix={arXiv},
-        primaryClass={cs.CV}
-    }
-
-    @misc{von-platen-etal-2022-diffusers,
-        author = {Patrick von Platen and Suraj Patil and Anton Lozhkov and Pedro Cuenca and Nathan Lambert and Kashif Rasul and Mishig Davaadorj and Thomas Wolf},
-        title = {Diffusers: State-of-the-art diffusion models},
-        year = {2022},
-        publisher = {GitHub},
-        journal = {GitHub repository},
-        howpublished = {\url{https://github.com/huggingface/diffusers}}
-    }
-    ```
-
-* The GUI is developed with [DearPyGui](https://github.com/hoffstadt/DearPyGui).
-
-* Puppy image from : https://www.pexels.com/photo/high-angle-photo-of-a-corgi-looking-upwards-2664417/
-
-* Anya images from : https://www.goodsmile.info/en/product/13301/POP+UP+PARADE+Anya+Forger.html
-
-# Citation
-
-If you find this work useful, a citation will be appreciated via:
-```
-@misc{stable-dreamfusion,
-    Author = {Jiaxiang Tang},
-    Year = {2022},
-    Note = {https://github.com/ashawkey/stable-dreamfusion},
-    Title = {Stable-dreamfusion: Text-to-3D with Stable-diffusion}
-}
 ```
